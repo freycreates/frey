@@ -50,6 +50,7 @@
   const apply=lang=>{
     document.documentElement.lang=lang;
     document.querySelectorAll("[data-en][data-nl]").forEach(el=>{el.textContent=el.dataset[lang]});
+    document.querySelectorAll("[data-href-nl]").forEach(el=>{el.href=lang==="nl"?el.dataset.hrefNl:el.dataset.hrefEn});
     document.querySelectorAll("[data-lang]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.lang===lang)));
     const description=document.querySelector('meta[name="description"]');
     const key=lang[0].toUpperCase()+lang.slice(1); // data-title-nl → dataset.titleNl

@@ -34,6 +34,7 @@ jobs:
           npm install --no-save --no-audit --no-fund puppeteer-core@23.11.1
           export CHROME_PATH="$(command -v google-chrome)"
           node page-pdf.mjs http://127.0.0.1:8000/cv.html "$GITHUB_WORKSPACE/assets/frey-cv.pdf"
+          node page-pdf.mjs http://127.0.0.1:8000/cv.html "$GITHUB_WORKSPACE/assets/frey-cv-nl.pdf" nl
           node page-pdf.mjs http://127.0.0.1:8000/rider.html "$GITHUB_WORKSPACE/assets/frey-rider.pdf"
 
       - uses: actions/configure-pages@v5

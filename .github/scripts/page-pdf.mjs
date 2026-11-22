@@ -1,8 +1,8 @@
 // Saves the print version of a page (/cv, /rider) as a one-page A4 PDF.
-// Usage: node page-pdf.mjs <url> <output.pdf>
+// Usage: node page-pdf.mjs <url> <output.pdf> [en|nl]
 import puppeteer from "puppeteer-core";
 
-const [url, out] = process.argv.slice(2);
+const [url, out, lang] = process.argv.slice(2);
 const A4 = { width: 794, height: 1123 }; // CSS pixels at 96 dpi
 
 const browser = await puppeteer.launch({
@@ -12,6 +12,8 @@ const browser = await puppeteer.launch({
 const page = await browser.newPage();
 await page.setViewport(A4);
 await page.emulateMediaType("print");
+// language.js reads the language from sessionStorage
+if (lang) await page.evaluateOnNewDocument(l => sessionStorage.setItem("frey-language", l), lang);
 await page.goto(url, { waitUntil: "networkidle0" });
 await page.evaluate(() => document.fonts.ready);
 
