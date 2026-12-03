@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-10-13T16:23:41.709Z",
         "reason": "Claude: false positive, the only side border in rider.html is a 1px neutral divider (#e3d8d4) between the two rider columns, not a thick coloured accent"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-03T00:40:53.000Z",
+        "reason": "Existing site brand font (Inter Tight) used across freycreates.nl before this session; not introduced by this change"
       }
     ]
   }

@@ -5,8 +5,8 @@
   const ENDPOINT="https://api.freycreates.nl/booking";
   const MAIL="hello@freycreates.nl";
   const T={
-    en:{title:"Booking request",intro:"Tell me briefly what you have in mind. I usually reply within a few days.",name:"Name",email:"Email",club:"Club or event",city:"City",date:"Date",from:"From",to:"Until",message:"Message",optional:" (optional)",send:"Send request",sending:"Sending…",mail:"Prefer email?",privacy:"I only use your details to reply.",close:"Close",doneTitle:"Thank you.",done:"Your request is in. I'll get back to you as soon as I can.",doneMail:"A confirmation is also on its way to your inbox.",fail:"That didn't work. Please try again, or email me at",invalid:"Please check the highlighted fields."},
-    nl:{title:"Boekingsaanvraag",intro:"Vertel kort wat je plan is. Ik reageer meestal binnen een paar dagen.",name:"Naam",email:"E-mail",club:"Club of event",city:"Stad",date:"Datum",from:"Vanaf",to:"Tot",message:"Bericht",optional:" (optioneel)",send:"Verstuur aanvraag",sending:"Versturen…",mail:"Liever mailen?",privacy:"Je gegevens gebruik ik alleen om te reageren.",close:"Sluiten",doneTitle:"Bedankt.",done:"Je aanvraag is binnen. Ik reageer zo snel mogelijk.",doneMail:"Er staat ook een bevestiging in je mailbox.",fail:"Dat is niet gelukt. Probeer het nog eens, of mail me via",invalid:"Controleer de gemarkeerde velden."}
+    en:{title:"Booking request",intro:"Tell me briefly what you have in mind. I usually reply within a few days.",name:"Name",email:"Email",club:"Club or event",city:"City",date:"Date",from:"From",to:"Until",message:"Message",optional:" (optional)",send:"Send request",sending:"Sending…",mail:"Prefer email?",privacy:"I only use your details to reply.",close:"Close",doneTitle:"Thank you.",done:"Your request is in. I'll get back to you as soon as I can.",doneMail:"A confirmation is also on its way to your inbox.",fail:"That didn't work. Please try again, or email me at",invalid:"Please check the highlighted fields.",chooseTitle:"Work with me",chooseIntro:"What can I help with?",dj:"DJ booking",web:"Website or app",social:"Social media / content",other:"Something else",subWeb:"Website or app",subSocial:"Social media / content",subOther:"Hello",back:"← Back"},
+    nl:{title:"Boekingsaanvraag",intro:"Vertel kort wat je plan is. Ik reageer meestal binnen een paar dagen.",name:"Naam",email:"E-mail",club:"Club of event",city:"Stad",date:"Datum",from:"Vanaf",to:"Tot",message:"Bericht",optional:" (optioneel)",send:"Verstuur aanvraag",sending:"Versturen…",mail:"Liever mailen?",privacy:"Je gegevens gebruik ik alleen om te reageren.",close:"Sluiten",doneTitle:"Bedankt.",done:"Je aanvraag is binnen. Ik reageer zo snel mogelijk.",doneMail:"Er staat ook een bevestiging in je mailbox.",fail:"Dat is niet gelukt. Probeer het nog eens, of mail me via",invalid:"Controleer de gemarkeerde velden.",chooseTitle:"Werk met mij",chooseIntro:"Waarmee kan ik je helpen?",dj:"DJ-boeking",web:"Website of app",social:"Social media / content",other:"Iets anders",subWeb:"Website of app",subSocial:"Social media / content",subOther:"Hallo",back:"← Terug"}
   };
   const lang=()=>document.documentElement.lang==="nl"?"nl":"en";
   const css=`
@@ -40,6 +40,10 @@
   .bk .bk-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
   .bk .bk-done h2{font-size:2.6rem}
   .bk .bk-rule{width:56px;height:4px;margin:14px 0;border-radius:2px;background:#e61482}
+  .bk .bk-opts{display:grid;gap:10px}
+  .bk .bk-opt{display:block;width:100%;box-sizing:border-box;padding:16px 18px;border:1.5px solid currentColor;border-radius:18px;background:transparent;color:inherit;font:800 1.05rem "Inter Tight",system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+  .bk .bk-opt:hover,.bk .bk-opt:focus-visible{background:#e61482;border-color:#e61482;color:#fff;outline:none}
+  .bk .bk-back{margin:0 0 10px;padding:0;border:0;background:none;color:inherit;font:700 .85rem "Inter Tight",system-ui,sans-serif;cursor:pointer;opacity:.75}
   @media(max-width:520px){.bk .bk-row{grid-template-columns:1fr}.bk .bk-row.three{grid-template-columns:1fr 1fr}.bk .bk-row.three .bk-f:first-child{grid-column:1/-1}.bk-in{padding:22px 18px 20px}}`;
   let dialog,form;
   const el=(tag,attrs={},html="")=>{const n=document.createElement(tag);for(const k in attrs)n.setAttribute(k,attrs[k]);n.innerHTML=html;return n};
@@ -49,7 +53,10 @@
     dialog=el("dialog",{class:"bk","aria-labelledby":"bk-title"});
     dialog.innerHTML=`<div class="bk-in">
       <button type="button" class="bk-x" aria-label="Close">×</button>
+      <div class="bk-choose"><h2 data-k="chooseTitle"></h2><p class="bk-intro" data-k="chooseIntro"></p>
+        <div class="bk-opts"><button type="button" class="bk-opt" data-dj data-k="dj"></button><a class="bk-opt" data-sub="subWeb" data-k="web"></a><a class="bk-opt" data-sub="subSocial" data-k="social"></a><a class="bk-opt" data-sub="subOther" data-k="other"></a></div></div>
       <form novalidate>
+        <button type="button" class="bk-back" data-k="back"></button>
         <h2 id="bk-title" data-k="title"></h2><p class="bk-intro" data-k="intro"></p>
         <p class="bk-msg" role="alert" hidden></p>
         <div class="bk-row">${field("name","name","text",'autocomplete="name" maxlength="80" required')}${field("email","email","email",'autocomplete="email" maxlength="120" required')}</div>
@@ -68,6 +75,8 @@
     dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
     form.date.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
     form.addEventListener("submit",submit);
+    dialog.querySelector("[data-dj]").addEventListener("click",()=>step(false));
+    dialog.querySelector(".bk-back").addEventListener("click",()=>step(true));
     window.addEventListener("languagechange",paint);
     paint();
   }
@@ -77,7 +86,7 @@
     dialog.querySelectorAll("[data-k]").forEach(n=>{n.textContent=t[n.dataset.k]});
     dialog.querySelector(".bk-x").setAttribute("aria-label",t.close);
     const send=dialog.querySelector(".bk-send");if(!send.disabled)send.textContent=t.send;
-    dialog.querySelector(".bk-small a").previousElementSibling&&0;
+    dialog.querySelectorAll("[data-sub]").forEach(a=>{a.href="mailto:"+MAIL+"?subject="+encodeURIComponent(t[a.dataset.sub])});
   }
   function message(text,mail){
     const m=dialog.querySelector(".bk-msg");
@@ -96,7 +105,7 @@
       const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
       const result=await response.json().catch(()=>({}));
       if(response.ok&&result.ok){
-        form.hidden=true;dialog.querySelector(".bk-done").hidden=false;form.reset();return;
+        form.hidden=true;dialog.querySelector(".bk-choose").hidden=true;dialog.querySelector(".bk-done").hidden=false;form.reset();return;
       }
       if(response.status===400&&result.field&&form[result.field]){form[result.field].setAttribute("aria-invalid","true");message(t.invalid);}
       else message(t.fail,true);
@@ -105,10 +114,15 @@
   }
   function open(){
     if(!dialog)build();
-    form.hidden=false;dialog.querySelector(".bk-done").hidden=true;message("");
+    dialog.querySelector(".bk-done").hidden=true;message("");
     paint();
     if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
-    form.name.focus();
+    step(true);
+  }
+  // Only DJ requests use the form: the server and FREYbot expect club, city and date. The rest go by email.
+  function step(choose){
+    dialog.querySelector(".bk-choose").hidden=!choose;form.hidden=choose;
+    (choose?dialog.querySelector(".bk-opt"):form.name).focus();
   }
   document.addEventListener("click",e=>{
     const link=e.target.closest("[data-booking]");
