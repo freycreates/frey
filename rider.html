@@ -58,8 +58,8 @@
     .button-primary:hover{border-color:var(--ink)}
     .button svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
     .button-primary svg{stroke:var(--pink)}
-    /* Example setups: two product photos side by side, on white so their white backgrounds blend in. */
-    .setups{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:26px 40px 28px}
+    /* Example setups: three product photos side by side, on white so their white backgrounds blend in. */
+    .setups{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;padding:26px 40px 28px}
     .setups figure{margin:0}
     /* Same box for both photos (they have slightly different proportions), so the boxes and captions line up. */
     .setups img{display:block;width:100%;height:auto;aspect-ratio:900/423;object-fit:contain;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -79,7 +79,6 @@
     .brings{background:#191317;color:#fffdfb}
     .brings h2{color:#fffdfb}
     .brings li{border-top-color:rgba(255,255,255,.12)}
-    .brings .vibe{color:#ff4fa8;font-weight:800}
     footer{text-align:center;padding:4px 20px 20px;color:#d6cbd1;font-size:.8rem}
     @media(max-width:700px){
       .shell{width:calc(100% - 20px);margin:18px auto;gap:12px}
@@ -113,7 +112,6 @@
       .brings{background:#fff;color:var(--ink);border-left:1px solid var(--line)!important}
       .brings h2{color:var(--ink)}
       .brings li{border-top-color:#f0e6e2}
-      .brings .vibe{color:var(--pink)}
       .rider{break-inside:avoid}
       *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     }
@@ -214,6 +212,10 @@
         <img src="assets/rider-setup-cdj3000.png" alt="Two Pioneer CDJ-3000 players with a Pioneer DJM-A9 mixer" width="900" height="416">
         <figcaption data-en="Example: 2× Pioneer CDJ‑3000 and 1× DJM‑A9" data-nl="Voorbeeld: 2× Pioneer CDJ‑3000 en 1× DJM‑A9">Example: 2× Pioneer CDJ‑3000 and 1× DJM‑A9</figcaption>
       </figure>
+      <figure>
+        <img src="assets/rider-setup-xdj-az.jpg" alt="AlphaTheta XDJ-AZ all-in-one DJ system" width="900" height="401">
+        <figcaption data-en="Or all-in-one: 1× AlphaTheta XDJ‑AZ" data-nl="Of alles-in-één: 1× AlphaTheta XDJ‑AZ">Or all-in-one: 1× AlphaTheta XDJ‑AZ</figcaption>
+      </figure>
     </article>
 
     <article class="card rider">
@@ -223,6 +225,7 @@
         <ul>
           <li data-en="2× Pioneer CDJ-2000NXS2 or newer, linked with Pro DJ Link." data-nl="2× Pioneer CDJ-2000NXS2 of nieuwer, gekoppeld via Pro DJ Link.">2× Pioneer CDJ-2000NXS2 or newer, linked with Pro DJ Link.</li>
           <li data-en="1× Pioneer DJM-900NXS2 or newer." data-nl="1× Pioneer DJM-900NXS2 of nieuwer.">1× Pioneer DJM-900NXS2 or newer.</li>
+          <li data-en="Or instead of both: 1× AlphaTheta XDJ-AZ all-in-one." data-nl="Of in plaats van beide: 1× AlphaTheta XDJ-AZ alles-in-één.">Or instead of both: 1× AlphaTheta XDJ-AZ all-in-one.</li>
           <li data-en="Up-to-date firmware on the players and the mixer." data-nl="Up-to-date firmware op de spelers en de mixer.">Up-to-date firmware on the players and the mixer.</li>
         </ul>
         <h3 data-en="On site" data-nl="Op locatie">On site</h3>
@@ -235,7 +238,6 @@
         <ul>
           <li data-en="USB sticks with my sets, prepared in rekordbox." data-nl="USB-sticks met mijn sets, voorbereid in rekordbox.">USB sticks with my sets, prepared in rekordbox.</li>
           <li data-en="My own headphones." data-nl="Mijn eigen koptelefoon.">My own headphones.</li>
-          <li class="vibe" data-en="Pop-girl bops and a dance floor full of energy." data-nl="Pop-girl bops en een dansvloer vol energie.">Pop-girl bops and a dance floor full of energy.</li>
         </ul>
       </section>
     </article>
