@@ -182,17 +182,6 @@
     html .contact h2,html[data-theme="dark"] .contact h2{color:#000}
     html .contact .contact-actions{margin-top:22px}
     html .contact p.mail-note{margin:16px 0 0;font-size:.85rem;line-height:1.45;color:#000}
-    /* Mixes on phones: all three side by side as small tiles, like the homepage (icon-only platform buttons). */
-    @media(max-width:600px){
-      #listen .media-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-      #listen .media-card{min-height:0;padding:8px}
-      #listen .media-card .media-thumbnail,#listen .media-card .playlist-artwork{width:100%;height:auto;aspect-ratio:1;margin:0 0 7px;border-radius:7px}
-      #listen .media-card h3{font-size:.72rem;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-      #listen .media-card p{margin-top:2px;font-size:.62rem}
-      #listen .media-links{gap:4px;padding-top:7px}
-      #listen .media-link{padding:5px;border-radius:7px;font-size:0;gap:0}
-      #listen .media-icon{width:14px;height:14px;flex-basis:14px}
-    }
     /* Sticky bar: FREY. + Book me, only while scrolling back up. */
     .stickybar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(20px,calc((100% - 1040px)/2 + 18px));border-bottom:1px solid rgba(255,255,255,.08);background:rgba(25,19,23,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.3);transform:translateY(-100%);transition:transform .3s ease}
     .stickybar.show{transform:none}
@@ -318,6 +307,68 @@
     html .lang-switch button:hover{box-shadow:inset 0 -2px var(--pink)}
     .lang-switch button+button{margin-left:16px;position:relative}
     .lang-switch button+button::before{content:"/";position:absolute;left:-11px;color:var(--muted);pointer-events:none}
+    /* Same look as the homepage: big headings with a pink dot, gigs as a poster, mixes as rows. */
+    html body .content h2,html body .contact h2{font-size:clamp(44px,7vw,76px);letter-spacing:-.04em;line-height:1;text-transform:none}
+    html body .content h2{max-width:none}
+    html body .content h2:after{content:".";color:var(--pink)}
+    html body .about h2,html body .music h2,html body .contact h2{font-size:clamp(32px,4.4vw,46px);line-height:1.05}
+    html body .content{padding:29px 34px}
+    html body .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:520px}
+    html body .hero-photo{min-height:520px}
+    html body .hero-copy{padding:22px 40px 40px}
+    html body .hero h1{font-size:clamp(4.2rem,7.4vw,6.4rem);letter-spacing:-.04em;line-height:.88}
+    html body .lead{margin-top:18px;font-size:1.08rem}
+    html body .hero-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;max-width:540px;margin-top:26px}
+    html body .hero-actions .button{justify-content:center;min-height:52px;padding:12px 10px;font-size:.9rem;white-space:nowrap}
+    .hero-actions .button svg{flex:none}
+    html body #djUpcoming{margin-top:17px}
+    html body #djUpcoming,html body #djUpcomingMore{border-top:2px solid #fff8fb}
+    html body #djUpcoming .date-row,html body #djUpcomingMore .date-row{grid-template-columns:minmax(120px,170px) 1fr auto;align-items:baseline;gap:16px;padding:16px 0;border-top:0;border-bottom:1px solid #3a2a34}
+    html body #djUpcoming .date-day,html body #djUpcomingMore .date-day{color:#fff8fb;font-size:clamp(30px,4vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.1;text-transform:uppercase}
+    html body #djUpcoming .is-next .date-day{color:var(--pink)}
+    html body #djUpcoming .date-venue,html body #djUpcomingMore .date-venue{font-size:clamp(17px,2vw,21px);font-weight:800}
+    html body #djUpcoming .date-year:not(:has(.next-tag)),html body #djUpcomingMore .date-year{display:none}
+    html body .next-tag{color:#141016}
+    html body .year-line{padding:22px 0 6px;border-bottom:1px solid #3a2a34;color:var(--pink);font-size:13px;font-weight:800;letter-spacing:.12em}
+    #mixTiles{display:grid;gap:12px;margin-top:17px}
+    #mixTiles .tile{display:grid;grid-template-columns:96px 1fr auto;gap:4px 20px;align-items:center;min-width:0;padding:18px 20px;border:1px solid #e3d8d4;border-radius:6px;background:#fff;color:#191317}
+    #mixTiles .playlist-artwork,#mixTiles .mix-thumbnail{display:block;grid-column:1;grid-row:1/4;width:96px;height:96px;margin:0;border-radius:8px;object-fit:cover}
+    #mixTiles .title{grid-column:2;grid-row:1;font-size:20px;font-weight:800}
+    #mixTiles .meta{grid-column:2;grid-row:2;color:#6d6469;font-size:.85rem}
+    #mixTiles .notice{grid-column:2;grid-row:4;margin:6px 0 0;color:#6d6469;font-size:.72rem;line-height:1.35}
+    #mixTiles .platform-links{grid-column:3;grid-row:1/4;display:flex;flex-wrap:wrap;gap:7px;margin:0;padding-top:18px}
+    #mixTiles .platform-button{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #e3d8d4;border-radius:10px;background:#fff;color:#191317;font-size:.76rem;font-weight:600;text-decoration:none;transition:.18s ease}
+    #mixTiles .platform-button:hover{border-color:var(--pink);transform:translateY(-1px)}
+    #mixTiles .platform-icon{width:17px;height:17px;flex:0 0 17px;fill:currentColor}
+    #mixTiles .tile::after{content:"";grid-column:2;grid-row:3;height:24px;background:repeating-linear-gradient(90deg,var(--pink) 0 3px,transparent 3px 6px);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 28' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q10 2 20 14 T40 14 T60 6 T80 14 T100 20 T120 4 T140 14 T160 22 T180 8 T200 14 T220 3 T240 14 T260 18 T280 10 T300 14 V28 H0Z'/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 28' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q10 2 20 14 T40 14 T60 6 T80 14 T100 20 T120 4 T140 14 T160 22 T180 8 T200 14 T220 3 T240 14 T260 18 T280 10 T300 14 V28 H0Z'/%3E%3C/svg%3E") center/100% 100%}
+    @media(max-width:800px){
+      html body .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+      html body .hero-photo{min-height:0}
+      html body .hero-copy{padding:22px 20px 26px}
+      html body .hero h1{font-size:4.2rem}
+      html body .hero-actions{max-width:none}
+      html body .hero-actions .button{padding:9px 10px;font-size:.8rem}
+    }
+    @media(max-width:430px){html body .hero-actions{grid-template-columns:auto 1fr}html body .hero-actions .button svg{display:none}}
+    @media(max-width:640px){
+      html body #djUpcoming .date-row,html body #djUpcomingMore .date-row{grid-template-columns:1fr auto;gap:2px 12px}
+      html body #djUpcoming .date-day,html body #djUpcomingMore .date-day{grid-column:1/-1}
+      html body #djUpcoming .date-year{grid-column:2}
+    }
+    /* Mixes on phones: side by side as small tiles (icon-only platform buttons). */
+    @media(max-width:600px){
+      html body .content{padding:24px 20px}
+      #mixTiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+      #mixTiles .tile{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px}
+      #mixTiles .playlist-artwork,#mixTiles .mix-thumbnail{width:100%;height:auto;aspect-ratio:1;margin:0 0 7px;border-radius:7px}
+      #mixTiles .title{font-size:.72rem;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+      #mixTiles .meta{margin-top:2px;font-size:.62rem}
+      #mixTiles .notice,#mixTiles .external-icon{display:none}
+      #mixTiles .platform-links{gap:4px;margin-top:auto;padding-top:7px}
+      #mixTiles .platform-button{padding:5px;border-radius:7px}
+      #mixTiles .platform-button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+      #mixTiles .platform-icon{width:14px;height:14px;flex-basis:14px}
+    }
 </style>
 <script data-goatcounter="https://freycreates.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -351,17 +402,22 @@
           <div class="hero-actions">
             <a class="button button-primary" href="mailto:hello@freycreates.nl" data-booking><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span data-en="Book me for a DJ set" data-nl="Boek mij voor een DJ-set">Book me for a DJ set</span></a>
             <a class="button button-secondary" href="#dates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-en="Calendar" data-nl="Agenda">Calendar</span></a>
-            <a class="button button-secondary" href="mailto:hello@freycreates.nl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span data-en="Email" data-nl="E-mail">Email</span></a>
           </div>
-          <p class="hero-links"><a href="#listen" data-en="Music" data-nl="Muziek">Music</a><a href="rider.html" data-en="Technical rider" data-nl="Technische rider">Technical rider</a><a href="#experience" data-en="Trusted by" data-nl="Vertrouwd door">Trusted by</a></p>
+          <p class="hero-links"><a href="#listen" data-en="Music" data-nl="Muziek">Music</a><a href="rider.html" data-en="Technical rider" data-nl="Technische rider">Technical rider</a><a href="#experience" data-en="Trusted by" data-nl="Vertrouwd door">Trusted by</a><a href="mailto:hello@freycreates.nl" data-en="Email" data-nl="E-mail">Email</a></p>
         </div>
       </div>
     </article>
 
+    <section class="card content dates" id="dates" aria-labelledby="dates-title">
+      <h2 id="dates-title" data-en="Upcoming gigs" data-nl="Aankomende gigs">Upcoming gigs</h2>
+      <div class="date-list" id="djUpcoming"></div>
+      <details id="djUpcomingMoreDetails" hidden><summary><span class="summary-more" data-en="View more gigs" data-nl="Meer gigs bekijken">View more gigs</span><span class="summary-less" data-en="View fewer gigs" data-nl="Minder gigs bekijken">View fewer gigs</span></summary><div class="date-list" id="djUpcomingMore"></div></details>
+      <details><summary><span data-en="Past gigs" data-nl="Eerdere gigs">Past gigs</span></summary><div class="date-list" id="djPast"></div></details>
+    </section>
+
     <section class="card content about" aria-labelledby="about-title">
       <div class="story-grid">
         <div>
-          <p class="section-label" data-en="About" data-nl="Over">About</p>
           <h2 id="about-title" data-en="DJ FREY. behind the decks in Amsterdam and Rotterdam" data-nl="DJ FREY. achter de draaitafels in Amsterdam en Rotterdam">DJ FREY. behind the decks in Amsterdam and Rotterdam</h2>
           <p data-en="I first started DJing in 2015 and played until 2017. After a hiatus, with a pandemic somewhere in the middle, I found my way back behind the decks at a friend’s Halloween party in 2022. That night reminded me how much I had missed building a set, reading a room and sharing those pop moments with a crowd." data-nl="Ik begon in 2015 met draaien en speelde tot 2017. Na een pauze, met ergens daartussen een pandemie, belandde ik in 2022 weer achter de draaitafels tijdens het Halloweenfeest van een vriend. Die avond herinnerde me eraan hoeveel ik het had gemist om een set op te bouwen, de zaal aan te voelen en die popmomenten met een publiek te delen.">I first started DJing in 2015 and played until 2017. After a hiatus, with a pandemic somewhere in the middle, I found my way back behind the decks at a friend’s Halloween party in 2022. That night reminded me how much I had missed building a set, reading a room and sharing those pop moments with a crowd.</p>
           <p data-en="Since then, I have become a regular at queer clubs, gay club nights and festivals in Amsterdam, Rotterdam, across the Netherlands, Brussels and Singapore." data-nl="Sindsdien ben ik regelmatig te vinden in queer clubs, gay club nights en op festivals in Amsterdam, Rotterdam, door Nederland, Brussel en Singapore.">Since then, I have become a regular at queer clubs, gay club nights and festivals in Amsterdam, Rotterdam, across the Netherlands, Brussels and Singapore.</p>
@@ -374,35 +430,24 @@
       <div class="music-grid">
         <img class="music-photo" loading="lazy" decoding="async" src="assets/dj-cap.jpg" alt="FREY. performing behind the decks in a white cap">
         <div>
-          <p class="section-label" data-en="The music" data-nl="De muziek">The music</p>
-          <h2 id="music-title" data-en="Pop at heart. Built for the dance floor." data-nl="Pop in mijn hart. Gemaakt voor de dansvloer.">Pop at heart. Built for the dance floor.</h2>
+          <h2 id="music-title" data-en="Pop at heart. Built for the dance floor" data-nl="Pop in mijn hart. Gemaakt voor de dansvloer">Pop at heart. Built for the dance floor</h2>
           <p data-en="Pop is home. A pop crowd gets every chorus, a house crowd gets the drops, and most nights get both. I read the room and take it from Gaga to hyperpop to four-to-the-floor, with remixes, my own edits and the tracks you didn’t know you needed." data-nl="Pop is thuis. Een poppubliek krijgt elk refrein, een housepubliek krijgt de drops, en de meeste avonden krijgen allebei. Ik lees de zaal en neem je mee van Gaga naar hyperpop naar four-to-the-floor, met remixes, mijn eigen edits en de tracks waarvan je niet wist dat je ze nodig had.">Pop is home. A pop crowd gets every chorus, a house crowd gets the drops, and most nights get both. I read the room and take it from Gaga to hyperpop to four-to-the-floor, with remixes, my own edits and the tracks you didn’t know you needed.</p>
         </div>
       </div>
     </section>
 
     <section class="card content listen" id="listen" aria-labelledby="listen-title">
-      <p class="section-label" data-en="Listen" data-nl="Luisteren">Listen</p>
       <h2 id="listen-title" data-en="Mixes &amp; playlists" data-nl="Mixes &amp; playlists">Mixes &amp; playlists</h2>
-      <div class="media-grid" id="djMixes"></div>
+      <div class="mix-rows" id="mixTiles"></div>
     </section>
 
     <section class="card content experience" id="experience" aria-labelledby="experience-title">
-      <p class="section-label">Venues and parties</p>
       <h2 id="experience-title">Played at</h2>
       <div class="venue-card-grid" id="venueGrid"></div>
       <details class="venue-more" open>
         <summary><span class="summary-more" data-en="View more venues" data-nl="Meer venues bekijken">View more venues</span><span class="summary-less" data-en="View fewer venues" data-nl="Minder venues bekijken">View fewer venues</span></summary>
         <div class="venue-card-grid venue-card-grid-more" id="venueGridMore"></div>
       </details>
-    </section>
-
-    <section class="card content dates" id="dates" aria-labelledby="dates-title">
-      <p class="section-label" data-en="Dates" data-nl="Data">Dates</p>
-      <h2 id="dates-title" data-en="Upcoming gigs" data-nl="Aankomende gigs">Upcoming gigs</h2>
-      <div class="date-list" id="djUpcoming"></div>
-      <details id="djUpcomingMoreDetails" hidden><summary><span class="summary-more" data-en="View more gigs" data-nl="Meer gigs bekijken">View more gigs</span><span class="summary-less" data-en="View fewer gigs" data-nl="Minder gigs bekijken">View fewer gigs</span></summary><div class="date-list" id="djUpcomingMore"></div></details>
-      <details><summary><span data-en="Past gigs" data-nl="Eerdere gigs">Past gigs</span></summary><div class="date-list" id="djPast"></div></details>
     </section>
 
     <section class="card contact" aria-labelledby="contact-title">
@@ -432,8 +477,9 @@
     const past=window.FREY_GIGS.filter(gig=>parse(gig[0])<today).sort((a,b)=>parse(b[0])-parse(a[0]));
     const visible=upcoming.slice(0,7);const remaining=upcoming.slice(7);
     const renderGigs=()=>{
-      document.querySelector("#djUpcoming").innerHTML=visible.length?visible.map((gig,i)=>row(gig,i===0)).join(""):`<p>${window.FREY_LANGUAGE()==="nl"?"Nieuwe data volgen snel.":"New dates coming soon."}</p>`;
-      document.querySelector("#djUpcomingMore").innerHTML=remaining.map(gig=>row(gig)).join("");
+      let year=today.getFullYear();const withYear=(gig,html)=>{const y=+gig[0].slice(0,4);const line=y!==year?`<div class="year-line">${y}</div>`:"";year=y;return line+html};
+      document.querySelector("#djUpcoming").innerHTML=visible.length?visible.map((gig,i)=>withYear(gig,row(gig,i===0))).join(""):`<p>${window.FREY_LANGUAGE()==="nl"?"Nieuwe data volgen snel.":"New dates coming soon."}</p>`;
+      document.querySelector("#djUpcomingMore").innerHTML=remaining.map(gig=>withYear(gig,row(gig))).join("");
       document.querySelector("#djUpcomingMoreDetails").hidden=remaining.length===0;
       document.querySelector("#djPast").innerHTML=past.map(gig=>row(gig)).join("");
       if(upcoming[0]){document.querySelector("#nextDate").textContent=formatDate(upcoming[0][0]);document.querySelector("#nextVenue").textContent=upcoming[0][1]}else{document.querySelector(".next").hidden=true}
