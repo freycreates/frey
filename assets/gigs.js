@@ -27,6 +27,7 @@ window.FREY_GIGS=[
   ["2026-12-26","NYX, Amsterdam","https://www.clubnyx.nl/"],
   ["2027-01-22","FERRY, Rotterdam","https://www.ferryrotterdam.com/events"],
   ["2027-02-13","FPQ XL | Paradiso","https://www.paradiso.nl/en/program/fpqxl-valentine-special/2918737"],
+  ["2027-02-20","NYX, Amsterdam","https://www.clubnyx.nl/"],
   ["2026-06-19","FERRY, Rotterdam"],
   ["2026-05-29","FERRY, Rotterdam"],
   ["2026-05-08","NYX, Amsterdam"],
